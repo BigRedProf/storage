@@ -1,9 +1,37 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
 
-  <PropertyGroup>
-    <TargetFramework>net9.0</TargetFramework>
-    <ImplicitUsings>enable</ImplicitUsings>
-    <Nullable>enable</Nullable>
-  </PropertyGroup>
+	<PropertyGroup>
+		<TargetFramework>netstandard2.1</TargetFramework>
+		<Nullable>enable</Nullable>
+
+		<Title>Storage Library Models</Title>
+		<Description>Modeuls used to store and retrieve things.</Description>
+		<Copyright>Big Red Professor</Copyright>
+		<PackageReleaseNotes>No Release Notes</PackageReleaseNotes>
+		<Authors>BigRedProf</Authors>
+		<Company>Big Red Professor</Company>
+		<Product>Storage Library</Product>
+		<Version>0.1.0</Version>
+
+		<!-- HACKHACK: just embed the .pdb file until the GitHub NuGet package manager supports snpukgs-->
+		<!--<IncludeSymbols>True</IncludeSymbols>-->
+		<!--<SymbolPackageFormat>snupkg</SymbolPackageFormat>-->
+		<DebugType>embedded</DebugType>
+
+	</PropertyGroup>
+
+	<Target Name="RunPackRatCompiler" BeforeTargets="Build">
+		<Exec WorkingDirectory="$(ProjectDir)" Command="dotnet prc $(ProjectFileName) -o $(IntermediateOutputPath)" ContinueOnError="false" ConsoleToMSBuild="true">
+			<Output TaskParameter="ConsoleOutput" PropertyName="OutputOfExec" />
+		</Exec>
+	</Target>
+
+	<ItemGroup>
+		<Compile Include="$(IntermediateOutputPath)\*.g.cs"></Compile>
+	</ItemGroup>
+
+	<ItemGroup>
+		<PackageReference Include="BigRedProf.Data.Core" Version="0.7.7" />
+	</ItemGroup>
 
 </Project>
