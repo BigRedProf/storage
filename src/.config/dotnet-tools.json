@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "isRoot": true,
+  "tools": {
+    "bigredprof.data.packratcompiler": {
+      "version": "0.7.7",
+      "commands": [
+        "prc"
+      ],
+      "rollForward": false
+    }
+  }
+}
